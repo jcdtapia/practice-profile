@@ -1,9 +1,7 @@
-import { BriefcaseIcon, DownloadIcon, GraduationCapIcon } from "lucide-react"
+import { BriefcaseIcon, GraduationCapIcon } from "lucide-react"
 
 import { Section } from "@/components/section"
-import { buttonVariants } from "@/components/ui/button"
 import { experience } from "@/content/experience"
-import { profile } from "@/content/profile"
 
 export function Experience() {
   return (
@@ -15,7 +13,7 @@ export function Experience() {
             <li key={`${item.title}-${item.start}`} className="relative">
               <span
                 aria-hidden
-                className="absolute top-0 -left-[3.0625rem] grid size-8 place-items-center rounded-full bg-secondary text-secondary-foreground"
+                className="absolute top-0 -left-12.25 grid size-8 place-items-center rounded-full bg-secondary text-secondary-foreground"
               >
                 <Icon className="size-4" />
               </span>
@@ -38,14 +36,6 @@ export function Experience() {
           )
         })}
       </ol>
-      <a
-        href={profile.resume}
-        download
-        className={buttonVariants({ className: "mt-12" })}
-      >
-        <DownloadIcon aria-hidden />
-        Download full resume (PDF)
-      </a>
     </Section>
   )
 }

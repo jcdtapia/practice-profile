@@ -18,12 +18,14 @@ export function Section({
   id,
   title,
   intro,
+  band = false,
   children,
   className,
 }: {
   id: string
   title: string
   intro?: string
+  band?: boolean
   children: React.ReactNode
   className?: string
 }) {
@@ -31,14 +33,18 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("py-16 md:py-24", className)}
+      className={cn("py-16 md:py-24", band && "band", className)}
     >
       <Container>
         <Reveal>
           <h2
             id={`${id}-title`}
-            className="text-2xl leading-[1.25] font-semibold md:text-3xl md:leading-[1.25]"
+            className="flex items-center gap-3 text-2xl leading-tight font-semibold tracking-tight md:text-3xl md:leading-tight"
           >
+            <span
+              aria-hidden
+              className="h-6 w-1 shrink-0 rounded-full bg-primary"
+            />
             {title}
           </h2>
           {intro && (

@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 export default function NotFound() {
   return (
     <Container className="flex flex-col items-start py-24">
-      <p className="font-mono text-sm font-medium text-primary">404</p>
+      <p className="font-mono text-sm font-medium text-ring">404</p>
       <h1 className="mt-3 text-3xl leading-[1.2] font-bold tracking-tight md:text-4xl md:leading-[1.2]">
         Page not found
       </h1>

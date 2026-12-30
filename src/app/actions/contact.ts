@@ -5,6 +5,7 @@ import nodemailer from "nodemailer"
 import { z } from "zod"
 
 import { contactSchema, type ContactState } from "@/lib/contact"
+import { getContactEmail } from "@/lib/contact-email"
 
 // Simple rate limit: at most 3 messages per visitor every 10 minutes.
 // It lives in server memory, so it resets on redeploys and isn't shared
@@ -66,8 +67,7 @@ export async function sendContactMessage(
   const pass = process.env.SMTP_PASS?.replace(/\s+/g, "") // app passwords are often copied with spaces
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com"
   const port = Number(process.env.SMTP_PORT?.trim() || 465)
-  const to = process.env.CONTACT_TO_EMAIL?.trim() || user
-  if (!user || !pass || !to) {
+  if (!user || !pass) {
     console.error(
       "Contact form: SMTP_USER or SMTP_PASS is not set. See .env.example.",
     )
@@ -78,6 +78,8 @@ export async function sendContactMessage(
       values,
     }
   }
+
+  const to = getContactEmail()
 
   const { email, message } = parsed.data
   // Keep the name to one line, since it goes into the email subject.

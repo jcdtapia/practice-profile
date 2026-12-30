@@ -13,8 +13,12 @@
  *   secondary (30%) -> --secondary, --card, --border, --accent
  *   bold (10%)      -> --primary, --ring
  *   text            -> the other mode's main color
+ *
+ * `.band` sections (Contact, footer) get the palette's dark colors
+ * from palettes.ts, so the mapping below is repeated on them.
  */
-:root {
+:root,
+.band {
   --background: var(--main);
   --foreground: var(--text);
   --card: var(--second);
@@ -22,7 +26,7 @@
   --popover: var(--main);
   --popover-foreground: var(--text);
   --primary: var(--bold);
-  --primary-foreground: var(--main);
+  --primary-foreground: var(--on-bold);
   --secondary: var(--second);
   --secondary-foreground: var(--text);
   --muted: var(--second);
@@ -33,13 +37,20 @@
   --success: #07482a;
   --border: var(--second);
   --input: color-mix(in oklab, var(--text) 65%, transparent);
-  --ring: var(--bold);
+  --ring: var(--ink);
   --radius: 0.5rem;
 }
 
-.dark {
+.dark,
+.band {
   --destructive: #ffb4ab;
   --success: #7fe0a8;
+}
+
+.band {
+  color-scheme: dark;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {

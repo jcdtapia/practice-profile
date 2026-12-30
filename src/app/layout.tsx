@@ -54,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col">
         {/*
-          Colors for all 8 palettes; data-palette on <html> picks one.
+          Colors for every palette; data-palette on <html> picks one.
           `href` + `precedence` let React place this in <head> and manage it
           itself, so other <head> changes (Next.js dev styles, browser
           extensions) can't cause hydration mismatches.

@@ -14,7 +14,7 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="rounded-md text-sm font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="rounded-md font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           {profile.name}
         </Link>
@@ -25,7 +25,10 @@ export function SiteHeader() {
               <li key={item.href}>
                 <SectionLink
                   href={item.href}
-                  className={buttonVariants({ variant: "ghost" })}
+                  className={buttonVariants({
+                    variant: "ghost",
+                    className: "text-foreground/75 hover:text-foreground",
+                  })}
                 >
                   {item.label}
                 </SectionLink>
@@ -36,7 +39,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <MobileNav />
+          <MobileNav name={profile.name} role={profile.role} items={navItems} />
         </div>
       </Container>
     </header>

@@ -44,10 +44,10 @@ Decisions from the planning interview (2026-12-29). The visual rules (type, spac
 
 ```
 /                      Home (all sections, menu jumps to each)
-  #about               About + Skills
-  #projects            Projects (cards)
-  #experience          Experience timeline + resume download
-  #contact             Contact form + social links
+  #about               About + facts card + Skills
+  #projects            Selected work (project cards)
+  #experience          Experience timeline
+  #contact             Contact form + direct links (GitHub, LinkedIn, email)
 /projects/[slug]       Project detail page (one per project)
 /not-found             Custom 404 page
 ```
@@ -57,7 +57,7 @@ Not included (for now): Blog.
 ### Header and footer
 
 - **Header:** sticky; my name/logo, links to each section, light/dark toggle; menu button below `md` size (see DESIGN.md).
-- **Footer:** social links (GitHub, LinkedIn, email), copyright year.
+- **Footer:** copyright year only (the links live in Contact).
 
 ---
 
@@ -72,18 +72,19 @@ Not included (for now): Blog.
 ### About + Skills
 
 - 2–3 short paragraphs about me
-- Skills grouped as tags, e.g. _Languages_, _Frameworks_, _Tools_
+- A small facts card: Experience, Focus
+- Skills grouped as tags: _Languages_, _Frameworks_, _Tools_
 
 ### Projects
 
-- Grid of project cards: image (16:9), title, 1–2 line description, tech tags, **Live demo** and **GitHub** links
-- Each card links to `/projects/[slug]` with: problem, what I built, my role, tech used, screenshots, what I learned
-- Start with 3 placeholder projects
+- Grid of project cards (3 per row on wide screens): image (16:9), "year · role", title, 1–2 line description, tech tags, **Live demo** and **Code** links
+- The whole card opens `/projects/[slug]` with: problem, what I built, my role, tech used, screenshots, what I learned; "Details →" is a visible hint
+- 3 placeholder projects for now
 
 ### Experience + Resume
 
 - Timeline of work and education (role, company/school, dates, 2–3 bullet points)
-- **Download resume** button → `public/resume.pdf`
+- The resume is downloaded from the hero's **Download resume** button → `public/resume.pdf`
 
 ### Contact
 
@@ -91,7 +92,7 @@ Not included (for now): Blog.
 - On submit: a **Server Action** sends the message through **Nodemailer + Gmail SMTP** to my inbox (replaced Resend on 2026-12-30)
 - Shows a loading state, then a success or error message (with icon, not color alone)
 - Spam protection: hidden "honeypot" field + simple rate limit
-- Also show direct links: email, LinkedIn, GitHub
+- Also show direct links, under "Or reach me directly": GitHub, LinkedIn, email (from `profile.socials`)
 
 #### Contact email: Nodemailer + Gmail SMTP (changed 2026-12-30)
 
@@ -237,6 +238,26 @@ Placeholder project screenshots keep their current colors; they'll be replaced b
 - **Rule:** never use the accent color for text or focus rings on cards. On cards, links and focus rings use the text color, which passes everywhere.
 
 ---
+
+### Design updates (2026-12-30)
+
+practice-profile and [taps-profile](https://github.com/jcdtapia/taps-profile) are **separate projects; nothing is merged**. taps-profile was only used as a reference: a few of its visual ideas were rebuilt here in this project's own code. This site keeps its own content, sections and features (palette system and panel, contact form, project pages, section links).
+
+What changed on this site:
+
+- **Zinc palette:** a 9th palette (zinc + lime), inspired by taps-profile's colors. Lime is too light for white text or for text on white, so palettes can set two optional colors: `onBold` (text on lime buttons) and `ink` (the accent used for links and focus outlines). The live palette is chosen in the palette panel as before (currently Pine).
+- **Dark strips (`.band`):** Contact and the footer use the live palette's dark colors, so they work with all 9 palettes.
+- **Section titles** have a short accent bar before them.
+- **About:** a facts card (Experience "2+ years", Focus) above the Skills list. "Based in" is left out because the hero shows the location.
+- **Projects ("Selected work"):** cards show "year · role" and a lime outline on hover. The whole card opens the project page (the title link is stretched over the card, so it is still one link for keyboards and screen readers); Live demo and Code open their own links. The 3 projects and their images are placeholders.
+- **Contact ("Let's work together"):** the form, plus GitHub, LinkedIn and email under "Or reach me directly".
+- **Header, mobile menu, footer:** quieter nav text; the mobile menu shows name and role; the footer shows only the copyright.
+- **Unchanged from this site:** Hero, Experience timeline, Skills groups, Geist font (DESIGN.md), and the section-link scrolling fix.
+- **Removed as duplicates or unused:** the Experience "Download full resume" button (the hero has Download resume), footer social links, the mobile menu's extra "Contact me" button, the email stored twice in `profile.ts`, and the unused `card` and `separator` components.
+
+### Email address (2026-12-30)
+
+The Email link in Contact comes from the "Email" entry in `profile.socials` (`src/content/profile.ts`), like GitHub and LinkedIn, with the mail icon. It opens in the same tab. There is no separate `email` field anymore. The contact form's inbox is set separately in `.env.local` (`CONTACT_TO_EMAIL`, or `SMTP_USER`), read by `src/lib/contact-email.ts`. A setting that made the env value drive the Email link too was tried and reverted the same day.
 
 ## 7. Extras
 

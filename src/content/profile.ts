@@ -1,4 +1,8 @@
+import { getContactEmail } from "@/lib/contact-email"
+
 import type { Profile } from "./types"
+
+const to: string = getContactEmail()
 
 // PLACEHOLDER: replace everything here with your own details.
 export const profile: Profile = {
@@ -12,8 +16,11 @@ export const profile: Profile = {
     "Right now I'm focused on the React and Next.js ecosystem, and I'm open to full-time roles and freelance projects.",
     "Outside of code, write one sentence about a hobby or something that makes you you.",
   ],
+  facts: [
+    { label: "Experience", value: "2+ years" },
+    { label: "Focus", value: "React, design systems, accessibility" },
+  ],
   location: "Cavite, Philippines",
-  email: "johnchristiandtapia@gmail.com",
   photo: "/images/profile-pic.webp",
   resume: "/resume.pdf",
   socials: [
@@ -29,7 +36,7 @@ export const profile: Profile = {
     },
     {
       label: "Email",
-      href: "mailto:johnchristiandtapia@gmail.com",
+      href: `mailto:${to}`,
       icon: "mail",
     },
   ],
