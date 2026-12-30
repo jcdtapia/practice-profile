@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { MenuIcon } from "lucide-react"
 
+import { SectionLink } from "@/components/section-link"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Sheet,
@@ -39,7 +39,7 @@ export function MobileNav() {
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link
+                <SectionLink
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={buttonVariants({
@@ -48,7 +48,7 @@ export function MobileNav() {
                   })}
                 >
                   {item.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>

@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { MobileNav } from "@/components/mobile-nav"
+import { SectionLink } from "@/components/section-link"
 import { Container } from "@/components/section"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { buttonVariants } from "@/components/ui/button"
@@ -22,12 +23,12 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link
+                <SectionLink
                   href={item.href}
                   className={buttonVariants({ variant: "ghost" })}
                 >
                   {item.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>
