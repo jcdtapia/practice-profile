@@ -1,0 +1,15 @@
+{
+  // Stop VS Code from watching folders that tools generate. They hold
+  // tens of thousands of files, and .next changes constantly while `npm run dev` runs.
+  "files.watcherExclude": {
+    "**/.next/**": true,
+    "**/node_modules/**": true,
+    "**/.git/objects/**": true
+  },
+  // Keep these folders out of search results (Ctrl+Shift+F) and quick open (Ctrl+P).
+  "search.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/package-lock.json": true
+  }
+}

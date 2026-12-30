@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+My personal portfolio, built with Next.js, Tailwind CSS, and shadcn/ui.
+See [PLAN.md](PLAN.md) for what's in it and [DESIGN.md](DESIGN.md) for the visual rules.
 
-First, run the development server:
+## Run it on your computer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # first time only: downloads the libraries
+npm run dev      # starts the site at http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other commands:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command          | What it does                                     |
+| ---------------- | ------------------------------------------------ |
+| `npm run build`  | Builds the production site and checks for errors |
+| `npm run lint`   | Finds common mistakes in the code                |
+| `npm run format` | Auto-formats all files with Prettier             |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Change the content
 
-## Learn More
+All text lives in `src/content/`. Edit a file, save, and the browser updates.
 
-To learn more about Next.js, take a look at the following resources:
+| File            | What's in it                                              |
+| --------------- | --------------------------------------------------------- |
+| `profile.ts`    | Name, role, intro, about text, email, social links, photo |
+| `skills.ts`     | Skill groups shown in the About section                   |
+| `experience.ts` | Jobs and education (newest first)                         |
+| `projects.ts`   | Projects and their detail pages                           |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Photo:** put it at `public/images/profile.webp` and set `photo: "/images/profile.webp"` in `profile.ts`.
+- **Project images:** put 16:9 screenshots (e.g. 1600×900 `.webp`) in `public/images/projects/` and update `image` in `projects.ts`.
+- **Resume:** replace `public/resume.pdf` with your own.
+- **Colors:** change the `:root` and `.dark` blocks at the top of `src/app/globals.css`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact form setup
 
-## Deploy on Vercel
+Messages are sent through your Gmail account with Nodemailer.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Turn on **2-Step Verification** for your Google account.
+2. Create an **app password**: Google Account → Security → App passwords. Copy the 16 letters.
+3. In `.env.local`, set `SMTP_USER` to your Gmail address and `SMTP_PASS` to the app password (see `.env.example`).
+4. Restart `npm run dev` and send yourself a test message.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Messages arrive from your own Gmail address. Press **Reply** to answer the visitor directly; their address is set as Reply-To.
+
+Never use your normal Gmail password, and never commit `.env.local`. If the app password leaks, delete it in your Google Account and make a new one.
+
+## Deploy to Vercel
+
+1. Push this project to a GitHub repository.
+2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository.
+3. Under **Environment Variables**, add the same values as in `.env.local` (at least `SMTP_USER` and `SMTP_PASS`).
+4. Click **Deploy**. Every push to GitHub redeploys the site.
+5. In the project's **Analytics** tab, turn on Web Analytics to see visitor counts.

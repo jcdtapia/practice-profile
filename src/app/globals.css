@@ -1,26 +1,106 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Palette colors (--main, --second, --bold, --text) are not set here.
+ * They come from src/lib/palettes.ts, injected by the root layout for the
+ * palette named on <html data-palette="…">. Pick the live palette in
+ * src/content/theme.ts or with the palette panel in `npm run dev`.
+ *   main (60%)      -> --background
+ *   secondary (30%) -> --secondary, --card, --border, --accent
+ *   bold (10%)      -> --primary, --ring
+ *   text            -> the other mode's main color
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--main);
+  --foreground: var(--text);
+  --card: var(--second);
+  --card-foreground: var(--text);
+  --popover: var(--main);
+  --popover-foreground: var(--text);
+  --primary: var(--bold);
+  --primary-foreground: var(--main);
+  --secondary: var(--second);
+  --secondary-foreground: var(--text);
+  --muted: var(--second);
+  --muted-foreground: color-mix(in oklab, var(--text) 80%, transparent);
+  --accent: var(--second);
+  --accent-foreground: var(--text);
+  --destructive: #87090f;
+  --success: #07482a;
+  --border: var(--second);
+  --input: color-mix(in oklab, var(--text) 65%, transparent);
+  --ring: var(--bold);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --destructive: #ffb4ab;
+  --success: #7fe0a8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75); /* 6px: buttons, inputs */
+  --radius-lg: var(--radius); /* 8px: images */
+  --radius-xl: calc(var(--radius) * 1.5); /* 12px: cards, dialogs */
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply scroll-smooth font-sans motion-reduce:scroll-auto;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Keep section headings clear of the sticky header when jumping to #anchors. */
+  section[id] {
+    @apply scroll-mt-16;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Background behind project screenshots: the card color nudged toward the
+ * text color, so images with transparent edges (like the placeholders)
+ * always stand apart from the card body, in every palette and mode.
+ */
+@utility bg-media {
+  background-color: color-mix(in oklab, var(--card), var(--foreground) 20%);
 }
