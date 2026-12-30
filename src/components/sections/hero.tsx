@@ -12,7 +12,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="py-16 md:py-24">
       <Container className="flex flex-col-reverse items-center gap-12 md:flex-row md:justify-between">
         <div className="max-w-2xl text-center md:text-left">
-          <p className="font-mono text-sm font-medium text-primary">
+          <p className="font-mono text-sm font-medium text-ring">
             {profile.role}
           </p>
           <h1

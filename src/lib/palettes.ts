@@ -1,5 +1,5 @@
 /**
- * The 8 palettes from DESIGN.md. This file is the single source of truth:
+ * The 8 palettes from DESIGN.md, plus Zinc. This file is the single source of truth:
  * the site's CSS, the share image, the tab icon, and the palette panel all read from it.
  *
  * Each mode has three colors (60/30/10 rule):
@@ -7,7 +7,20 @@
  *   second -> cards, sections, dividers
  *   bold   -> primary buttons, links, focus rings
  * Text uses the other mode's main color.
+ *
+ * Optional, for a bold color too light to hold white text or to be read on
+ * the background (like Zinc's lime):
+ *   onBold -> text on primary buttons (default: main)
+ *   ink    -> the accent as text, links and focus outlines (default: bold)
  */
+type Mode = {
+  main: string
+  second: string
+  bold: string
+  onBold?: string
+  ink?: string
+}
+
 export const palettes = [
   {
     id: "midnight",
@@ -57,7 +70,24 @@ export const palettes = [
     light: { main: "#f2f2f0", second: "#d3d5d6", bold: "#b0380a" },
     dark: { main: "#17191b", second: "#2e3135", bold: "#ff7a45" },
   },
-] as const
+  {
+    id: "zinc",
+    name: "Zinc",
+    light: {
+      main: "#fafafa",
+      second: "#e4e4e7",
+      bold: "#a3e635",
+      onBold: "#18181b",
+      ink: "#4d7c0f",
+    },
+    dark: { main: "#09090b", second: "#27272a", bold: "#bef264" },
+  },
+] as const satisfies readonly {
+  id: string
+  name: string
+  light: Mode
+  dark: Mode
+}[]
 
 export type Palette = (typeof palettes)[number]
 export type PaletteId = Palette["id"]
@@ -75,11 +105,19 @@ export function getPalette(id: PaletteId): Palette {
  * attribute on <html>. globals.css maps these to shadcn/ui's variables.
  */
 export function paletteCss() {
+  const vars = (mode: Mode, text: string, main = mode.main) =>
+    `--main:${main};--second:${mode.second};--bold:${mode.bold};` +
+    `--on-bold:${mode.onBold ?? mode.main};--ink:${mode.ink ?? mode.bold};--text:${text}`
+
   return palettes
-    .map(
-      ({ id, light, dark }) =>
-        `html[data-palette="${id}"]{--main:${light.main};--second:${light.second};--bold:${light.bold};--text:${dark.main}}` +
-        `html[data-palette="${id}"].dark{--main:${dark.main};--second:${dark.second};--bold:${dark.bold};--text:${light.main}}`,
-    )
+    .map(({ id, light, dark }) => {
+      const page = `html[data-palette="${id}"]`
+      return [
+        `${page}{${vars(light, dark.main)}}`,
+        `${page}.dark{${vars(dark, light.main)}}`,
+        `${page} .band{${vars(dark, light.main)}}`,
+        `${page}.dark .band{${vars(dark, light.main, `color-mix(in oklab,${dark.main},${dark.second} 45%)`)}}`,
+      ].join("")
+    })
     .join("\n")
 }

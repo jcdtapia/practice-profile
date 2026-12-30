@@ -4,6 +4,6 @@
   <circle cx="168" cy="152" r="10" fill="#7fa8ff"/>
   <circle cx="204" cy="152" r="10" fill="#bdd3e8" fill-opacity="0.5"/>
   <circle cx="240" cy="152" r="10" fill="#bdd3e8" fill-opacity="0.5"/>
-  <text x="800" y="470" text-anchor="middle" font-family="system-ui, sans-serif" font-size="88" font-weight="700" fill="#f5f7fa">Task Tracker</text>
+  <text x="800" y="470" text-anchor="middle" font-family="system-ui, sans-serif" font-size="88" font-weight="700" fill="#f5f7fa">Wayfare</text>
   <text x="800" y="550" text-anchor="middle" font-family="ui-monospace, monospace" font-size="36" fill="#7fa8ff">placeholder screenshot</text>
 </svg>

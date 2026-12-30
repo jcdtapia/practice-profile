@@ -3,7 +3,7 @@
 import { writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import { getPalette, isPaletteId } from "@/lib/palettes"
+import { getPalette, isPaletteId, palettes } from "@/lib/palettes"
 
 export type SavePaletteResult = { ok: boolean; message: string }
 
@@ -27,7 +27,7 @@ export async function saveActivePalette(
 
 // The palette every visitor sees. Change it with the palette panel
 // (bottom-right corner while running \`npm run dev\`), or edit it by hand.
-// Options: midnight, pine, coffee, plum, matcha, cobalt, rose, tangerine
+// Options: ${palettes.map((palette) => palette.id).join(", ")}
 export const activePalette: PaletteId = "${id}"
 `
 

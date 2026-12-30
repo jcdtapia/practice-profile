@@ -11,8 +11,8 @@ export type Profile = {
   intro: string
   /** Paragraphs for the About section. */
   about: string[]
+  facts: { label: string; value: string }[]
   location: string
-  email: string
   /** Path inside /public, e.g. "/images/profile.webp". Leave empty to show initials. */
   photo?: string
   resume: string
@@ -36,6 +36,8 @@ export type ExperienceItem = {
 export type Project = {
   slug: string
   title: string
+  year: string
+  role: string
   summary: string
   /** Path inside /public, 16:9. */
   image: string

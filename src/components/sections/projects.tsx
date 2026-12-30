@@ -6,7 +6,7 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      title="Projects"
+      title="Selected work"
       intro="A few things I've built. Open a project to read how I made it."
     >
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
