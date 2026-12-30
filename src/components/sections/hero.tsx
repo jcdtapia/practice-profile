@@ -1,8 +1,8 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowDownIcon, DownloadIcon, MapPinIcon } from "lucide-react"
 
 import { Container } from "@/components/section"
+import { SectionLink } from "@/components/section-link"
 import { buttonVariants } from "@/components/ui/button"
 import { profile } from "@/content/profile"
 import { initials } from "@/lib/site"
@@ -29,10 +29,13 @@ export function Hero() {
             {profile.location}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-            <Link href="/#projects" className={buttonVariants({ size: "lg" })}>
+            <SectionLink
+              href="/#projects"
+              className={buttonVariants({ size: "lg" })}
+            >
               View projects
               <ArrowDownIcon aria-hidden />
-            </Link>
+            </SectionLink>
             <a
               href={profile.resume}
               download
